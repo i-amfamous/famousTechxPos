@@ -4,12 +4,10 @@ services:
     name: famous-techx-pos-api
     runtime: node
     rootDir: server
-    plan: starter            # free plans sleep when idle; tills need the API awake
-    buildCommand: npm ci --include=dev && npm run build
-    preDeployCommand: npm run migrate:prod
+    plan: free
+    buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /health
-    maxShutdownDelaySeconds: 60
     envVars:
       - key: NODE_ENV
         value: "production"
@@ -39,11 +37,10 @@ services:
         sync: false          # Paystack public key (pk_test_... / pk_live_...)
       - key: PAYSTACK_CALLBACK_URL
         sync: false          # https://famoustechxpos.onrender.com/payment/callback
-
   - type: web
     name: famous-techx-pos-web
     runtime: static
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     routes:
       - type: rewrite
@@ -51,4 +48,5 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        sync: false          # https://famous-techx-pos-api.onrender.com
+        value: "https://famous-techx-pos-api.onrender.com"
+        sync: true
