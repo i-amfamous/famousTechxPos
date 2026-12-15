@@ -1,11 +1,19 @@
-# Render Blueprint - New → Blueprint → pick this repo. Fill the "sync: false" values in the dashboard.
+# Render Blueprint for Famous TechX POS.
+#
+# Two services:
+#   famoustechxpos      - the public static site  -> https://famoustechxpos.onrender.com
+#   famous-techx-pos-api - the Node/Express API   -> https://famous-techx-pos-api.onrender.com
+#
+# The website bakes VITE_API_URL into the bundle at BUILD time, so the API must
+# exist (or at least its URL must be known) before the site is built.
 services:
   - type: web
     name: famous-techx-pos-api
     runtime: node
     rootDir: server
     plan: free
-    buildCommand: npm ci && npm run build
+    # --include=dev is required: NODE_ENV=production would otherwise skip tsc.
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -16,9 +24,9 @@ services:
       - key: DATABASE_SSL
         value: "true"
       - key: APP_URL
-        sync: false          # public address of the static site below
+        value: "https://famoustechxpos.onrender.com"
       - key: CORS_ORIGINS
-        sync: false          # optional: extra origins, e.g. the site's onrender.com URL
+        value: "https://famoustechxpos.onrender.com"
       - key: BREVO_API_KEY
         sync: false          # preferred: Brevo REST API key (xkeysib-…)
       - key: SMTP_HOST
@@ -36,11 +44,12 @@ services:
       - key: PAYSTACK_PUBLIC_KEY
         sync: false          # Paystack public key (pk_test_... / pk_live_...)
       - key: PAYSTACK_CALLBACK_URL
-        sync: false          # https://famoustechxpos.onrender.com/payment/callback
+        value: "https://famoustechxpos.onrender.com/payment/callback"
+
   - type: web
-    name: famous-techx-pos-web
+    name: famoustechxpos
     runtime: static
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     staticPublishPath: ./dist
     routes:
       - type: rewrite
@@ -49,4 +58,3 @@ services:
     envVars:
       - key: VITE_API_URL
         value: "https://famous-techx-pos-api.onrender.com"
-        sync: true
