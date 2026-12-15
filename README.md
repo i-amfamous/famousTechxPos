@@ -46,7 +46,7 @@ Create the owner account and business, add a product, register this computer as 
    - `PAYSTACK_SECRET_KEY` - server-only secret, never exposed to the website or committed
    - `PAYSTACK_PUBLIC_KEY` - public key, sent to the browser only for the Paystack Inline dialog
    - `PAYSTACK_CALLBACK_URL` - optional backup redirect; Inline does not rely on it
-4. **Website:** copy `.env.production.example` to `.env.production` and set `VITE_API_URL` to the **full public API origin** (for example `https://famous-techx-pos-api.onrender.com`). Do **not** use `/api` in production unless your host proxies both `/api` and `/ws`. Run `npm run build` and host `dist/`. The Render blueprint includes a static site with a rewrite of all paths to `index.html`; if you host elsewhere (Netlify, Vercel, …), add the same SPA rewrite.
+4. **Website:** copy `.env.production.example` to `.env.production` and set `VITE_API_URL` to the **full public API origin** (for example `https://famoustechxpos-api.onrender.com`). Do **not** use `/api` in production unless your host proxies both `/api` and `/ws`. Run `npm run build` and host `dist/`. The Render blueprint includes a static site with a rewrite of all paths to `index.html`; if you host elsewhere (Netlify, Vercel, …), add the same SPA rewrite.
 5. **Verify before opening the tills:**
    - `curl https://<your-api>/health` returns `{"ok":true,...}`.
    - Sign in at the website, add a product, then register a till in **Settings → Tills** and sell something. Confirm the sale appears in **Sales** automatically, and again in a second tab. That proves live data is coming from the database, not sample data.
