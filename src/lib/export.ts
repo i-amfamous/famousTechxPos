@@ -130,9 +130,9 @@ export function printReceipt(data: PrintableReceipt) {
 <style>
   @page { size: 80mm auto; margin: 0; }
   * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  body { margin:0; background:#eef2ff; color:#182033; font:12px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
-  .sheet { width:80mm; margin:20px auto; background:#fff; box-shadow:0 18px 48px -20px rgba(30,27,75,.45); }
-  .hero { padding:18px 16px 16px; background:linear-gradient(135deg,#312e81,#4f46e5 58%,#7c3aed); color:#fff; position:relative; overflow:hidden; }
+  body { margin:0; background:#f5f5f4; color:#171717; font:12px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .sheet { width:80mm; margin:20px auto; background:#fff; border:1px solid #e7e7e7; box-shadow:0 12px 32px -12px rgba(23,23,23,.2); }
+  .hero { padding:18px 16px 16px; background:#171717; color:#fff; position:relative; overflow:hidden; }
   .hero::after { content:""; position:absolute; width:110px; height:110px; border-radius:50%; background:rgba(255,255,255,.1); right:-42px; top:-54px; }
   .brand { display:flex; align-items:center; gap:10px; }
   .brand-mark { width:34px; height:34px; flex:0 0 auto; display:grid; place-items:center; border-radius:10px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4); font-weight:800; }
@@ -162,7 +162,7 @@ export function printReceipt(data: PrintableReceipt) {
   .pay { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:5px; font-size:9px; }
   .pay span { display:flex; align-items:center; gap:5px; color:#4b5563; }
   .pay small { color:#9ca3af; font-size:8px; }
-  .pay i { width:6px; height:6px; border-radius:50%; background:#6366f1; }
+  .pay i { width:6px; height:6px; border-radius:50%; background:#f46b2a; }
   .change { margin-top:9px; display:flex; justify-content:space-between; border-radius:8px; background:#fffbeb; color:#92400e; padding:7px 9px; font-weight:700; }
   .thanks { margin-top:14px; text-align:center; color:#374151; font-size:10px; font-weight:600; }
   .foot { margin-top:4px; text-align:center; color:#9ca3af; font-size:8px; }
@@ -170,7 +170,7 @@ export function printReceipt(data: PrintableReceipt) {
   .qr svg { display:block; width:36mm; height:36mm; margin:0 auto; }
   .qr span { display:block; margin-top:3px; color:#4b5563; font-size:8px; font-weight:700; }
   .bar { margin:0 auto 14px; width:80mm; display:flex; justify-content:center; }
-  .bar button { border:0; border-radius:9px; background:#4f46e5; color:#fff; padding:9px 16px; font:inherit; font-weight:700; cursor:pointer; box-shadow:0 8px 20px -8px rgba(79,70,229,.8); }
+  .bar button { border:0; border-radius:8px; background:#f46b2a; color:#fff; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
   @media print { body { background:#fff; } .sheet { margin:0; box-shadow:none; } .bar { display:none; } }
 </style></head><body>
 <div class="bar"><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
@@ -231,7 +231,7 @@ const PRINT_BASE = `
   .body { padding:24px 32px 30px; }
   .bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
   .count { font-size:11px; color:#64748b; }
-  .bar button { border:0; border-radius:9px; background:#4f46e5; color:#fff; padding:9px 16px; font:inherit; font-weight:700; cursor:pointer; box-shadow:0 8px 20px -8px rgba(79,70,229,.8); }
+  .bar button { border:0; border-radius:8px; background:#f46b2a; color:#fff; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
   table { width:100%; border-collapse:collapse; }
   th { text-align:left; font-size:9px; font-weight:700; color:#4338ca; padding:11px 12px; border-bottom:1px solid #c7d2fe; }
   td { padding:10px 12px; border-bottom:1px solid #e8eaf2; vertical-align:top; }

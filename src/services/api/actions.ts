@@ -191,12 +191,13 @@ export const actions = {
   },
 
   async saleReceipt(saleId: string): Promise<SaleReceipt | null> {
-    if (DEMO) return null;
+    if (DEMO) return demoSaleReceipt(saleId);
     return http.get<SaleReceipt>(`/sales/${saleId}/receipt`);
   },
 
   /** Public, read-only copy shown when a customer scans the code on a printed receipt. */
   async digitalReceipt(token: string): Promise<SaleReceipt> {
+    if (DEMO) return demoDigitalReceipt(token);
     return http.get<SaleReceipt>(`/receipts/${encodeURIComponent(token)}`);
   },
 
@@ -433,17 +434,115 @@ export const actions = {
 };
 
 /* ───────── Demo stand-ins ───────── */
+const DEMO_RECEIPTS_KEY = "ftx_demo_receipts_v1";
+
+function readDemoReceipts(): Record<string, SaleReceipt> {
+  try {
+    return JSON.parse(localStorage.getItem(DEMO_RECEIPTS_KEY) || "{}") as Record<string, SaleReceipt>;
+  } catch {
+    return {};
+  }
+}
+
+function saveDemoReceipt(r: SaleReceipt) {
+  if (!r.shareToken) return;
+  try {
+    const all = readDemoReceipts();
+    all[r.shareToken] = r;
+    localStorage.setItem(DEMO_RECEIPTS_KEY, JSON.stringify(all));
+  } catch {
+    // ignore storage quota errors in demo mode
+  }
+}
+
+function uniqueDemoToken(): string {
+  const bytes = new Uint8Array(24);
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const DEMO_BUSINESS = {
+  name: "Famous TechX",
+  phone: "030 201 4455",
+  tin: "C0012345678",
+  footer: "Thank you for shopping with us!",
+};
+
 async function demoReceipt(i: CheckoutInput): Promise<SaleReceipt> {
   await pause();
   const subtotal = i.lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0);
   const discount = i.lines.reduce((s, l) => s + l.discount, 0) + i.cartDiscount;
   const total = subtotal - discount;
   const paid = i.payments.reduce((s, p) => s + p.amount, 0);
-  return {
-    receiptNumber: "OSU-T1-000483", createdAt: new Date().toISOString(), servedBy: "", terminal: "Till 1", branch: "Accra – Osu (Main)",
+  const seq = String(Math.floor(483 + Math.random() * 500)).padStart(6, "0");
+  const shareToken = uniqueDemoToken();
+  const terminal = mock.terminals.find((t) => t.id === i.terminalId);
+  const branch = terminal ? mock.branches.find((b) => b.id === terminal.branchId) : mock.branches[0];
+  const receipt: SaleReceipt = {
+    receiptNumber: `OSU-T1-${seq}`,
+    createdAt: new Date().toISOString(),
+    servedBy: "",
+    terminal: terminal?.name ?? "Till 1",
+    branch: branch?.name ?? "Accra – Osu (Main)",
+    business: DEMO_BUSINESS,
     items: i.lines.map((l) => ({ name: l.name, quantity: l.quantity, unitPrice: l.unitPrice, discount: l.discount })),
-    subtotal, discountTotal: discount, taxTotal: 0, total, payments: i.payments, change: Math.max(0, paid - total),
+    subtotal,
+    discountTotal: discount,
+    taxTotal: 0,
+    total,
+    payments: i.payments,
+    change: Math.max(0, paid - total),
+    status: "completed",
+    shareToken,
   };
+  saveDemoReceipt(receipt);
+  return receipt;
+}
+
+function demoSaleReceipt(saleId: string): SaleReceipt | null {
+  const s = mock.sales.find((x) => x.id === saleId);
+  if (!s) return null;
+  const shareToken = s.receipt?.shareToken ?? `demo-sale-${s.id}`;
+  const cashier = mock.employees.find((e) => e.id === s.cashierId);
+  const terminal = mock.terminals.find((t) => t.id === s.terminalId);
+  const branch = mock.branches.find((b) => b.id === s.branchId);
+  const customer = mock.customers.find((c) => c.id === s.customerId);
+  const receipt: SaleReceipt = {
+    saleId: s.id,
+    receiptNumber: s.receiptNumber,
+    createdAt: s.createdAt,
+    servedBy: cashier?.displayName ?? "",
+    terminal: terminal?.name ?? "",
+    branch: branch?.name ?? "",
+    customer: customer?.name,
+    business: DEMO_BUSINESS,
+    items: s.items,
+    subtotal: s.subtotal,
+    discountTotal: s.discountTotal,
+    taxTotal: s.taxTotal,
+    total: s.total,
+    payments: s.payments,
+    change: s.changeDue,
+    status: s.status,
+    shareToken,
+  };
+  saveDemoReceipt(receipt);
+  return receipt;
+}
+
+async function demoDigitalReceipt(token: string): Promise<SaleReceipt> {
+  await pause(120);
+  const stored = readDemoReceipts()[token];
+  if (stored) return stored;
+  if (token.startsWith("demo-sale-")) {
+    const built = demoSaleReceipt(token.slice("demo-sale-".length));
+    if (built) return built;
+  }
+  throw new Error("This receipt link isn't valid. Check the code and try again.");
 }
 
 async function demoBarcode(code: string): Promise<BarcodeLookup> {
