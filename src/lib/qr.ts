@@ -33,6 +33,7 @@ export function qrDataUrl(text: string, width = 240): Promise<string> {
 
 /** The public link encoded on a printed receipt. */
 export function receiptLink(token: string): string {
-  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const configured = (import.meta.env.VITE_PUBLIC_WEB_URL as string | undefined)?.trim().replace(/\/$/, "");
+  const origin = configured || (typeof window === "undefined" ? "" : window.location.origin);
   return `${origin}/receipt/${encodeURIComponent(token)}`;
 }

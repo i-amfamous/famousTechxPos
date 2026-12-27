@@ -257,6 +257,11 @@ const PRINT_BASE = `
 const AUTOPRINT = `<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},400)});</script>`;
 
 function openPrintWindow(html: string) {
+  const desktop = (window as Window & { desktop?: { isElectron?: boolean; printHtml?: (h: string) => Promise<unknown> } }).desktop;
+  if (desktop?.isElectron && desktop.printHtml) {
+    void desktop.printHtml(html);
+    return;
+  }
   const win = window.open("", "_blank");
   if (!win) return;
   win.document.open();
