@@ -327,8 +327,8 @@ export function PosPage() {
                     onClick={() => setCat(c.id)}
                     aria-pressed={active}
                     className={cn(
-                      "flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all",
-                      active ? "bg-gradient-to-r from-brand-600 to-violet-600 text-white shadow-glow" : "bg-ink-100 text-ink-600 ring-1 ring-ink-200 hover:bg-white hover:text-brand-700 hover:ring-brand-300",
+                      "flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors",
+                      active ? "bg-brand-600 text-white" : "border border-ink-200 bg-white text-ink-600 hover:border-brand-300 hover:text-brand-600",
                     )}
                   >
                     {c.name}
@@ -346,7 +346,7 @@ export function PosPage() {
           <div className="flex-1 overflow-y-auto p-3 pb-24 sm:p-4 lg:pb-4">
             {filtered.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center text-ink-500">
-                <span className="mb-4 grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-brand-50 to-violet-100 text-brand-500 ring-1 ring-brand-100">
+                <span className="mb-4 grid size-16 place-items-center rounded-2xl border border-brand-200 bg-brand-50 text-brand-600">
                   <LuScanBarcode className="size-8" />
                 </span>
                 <p className="font-semibold text-ink-700">No product matches “{q}”</p>
@@ -496,8 +496,8 @@ function ProductTile({ p, qty, category, index, onAdd }: { p: Product; qty: numb
       )}
       style={{ animationDelay: `${Math.min(index, 12) * 18}ms` }}
     >
-      <div className="relative overflow-hidden bg-gradient-to-br from-ink-50 via-white to-brand-50/70">
-        <div className="h-1 w-full bg-gradient-to-r from-brand-500 via-indigo-500 to-violet-500" />
+      <div className="relative overflow-hidden bg-ink-50">
+        <div className="h-1 w-full bg-brand-600" />
         <ProductCover p={p} className="aspect-[5/4] h-auto w-full rounded-none object-cover text-3xl ring-0 transition-transform duration-300 group-hover:scale-[1.04]" />
         {qty > 0 && <span className="num absolute right-2 top-3 z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-brand-600 px-2 text-xs font-bold text-white shadow-lg ring-2 ring-white">{qty}</span>}
         {out && (
@@ -518,8 +518,8 @@ function ProductTile({ p, qty, category, index, onAdd }: { p: Product; qty: numb
             </span>
           </div>
           <span className={cn(
-            "grid size-10 shrink-0 place-items-center rounded-xl transition-all duration-200",
-            out ? "bg-ink-100 text-ink-300" : "bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white group-hover:shadow-glow",
+            "grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-150",
+            out ? "bg-ink-100 text-ink-300" : "bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white",
           )}>
             <LuPlus className="size-5" strokeWidth={2.4} />
           </span>

@@ -9,7 +9,6 @@ import {
   LuLogIn,
   LuMonitorSmartphone,
   LuSearch,
-  LuShieldCheck,
   LuShoppingBag,
   LuUsers,
 } from "react-icons/lu";
@@ -126,39 +125,39 @@ export function LockScreen() {
   return (
     <AuthBackdrop>
       {/* Brand + terminal identity */}
-      <div className="relative hidden w-[38%] shrink-0 flex-col justify-between border-r border-white/10 px-9 py-9 lg:flex xl:px-14 xl:py-12">
+      <div className="relative hidden w-[36%] shrink-0 flex-col justify-between border-r border-ink-200 bg-white px-9 py-9 lg:flex xl:px-12 xl:py-10">
         <AuthBrandHeader />
 
         <div className="my-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs text-brand-100 ring-1 ring-white/15">
-            <LuLock className="size-3.5" /> Till locked
+          <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-ink-50 px-3 py-1 text-xs font-medium text-ink-600">
+            <LuLock className="size-3.5 text-brand-600" /> Till locked
           </span>
-          <p className="num mt-6 text-6xl font-semibold tracking-[-0.06em] xl:text-7xl">{formatTime(now.toISOString())}</p>
-          <p className="mt-2 flex items-center gap-2 text-base text-brand-100">
+          <p className="num mt-5 text-5xl font-semibold tracking-tight text-ink-900 xl:text-6xl">{formatTime(now.toISOString())}</p>
+          <p className="mt-2 flex items-center gap-2 text-sm text-ink-500">
             <LuClock3 className="size-4" /> {now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
           </p>
 
-          <div className="mt-8 space-y-2.5">
-            <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/10 backdrop-blur-sm">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15"><LuMonitorSmartphone className="size-5" /></span>
+          <div className="mt-7 space-y-2.5">
+            <div className="flex items-center gap-3 rounded-xl border border-ink-200 bg-ink-50 p-3.5">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-white text-ink-600 ring-1 ring-ink-200"><LuMonitorSmartphone className="size-4" /></span>
               <div className="min-w-0">
-                <p className="text-xs text-brand-100">This terminal</p>
-                <p className="truncate font-semibold">{terminal?.name ?? "Checking device…"}</p>
+                <p className="text-xs text-ink-500">Terminal</p>
+                <p className="truncate text-sm font-semibold text-ink-900">{terminal?.name ?? "Checking device..."}</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/10 backdrop-blur-sm">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15"><LuUsers className="size-5" /></span>
+            <div className="flex items-center gap-3 rounded-xl border border-ink-200 bg-ink-50 p-3.5">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-white text-ink-600 ring-1 ring-ink-200"><LuUsers className="size-4" /></span>
               <div>
-                <p className="text-xs text-brand-100">Your branch</p>
-                <p className="font-semibold">{branch.name === "-" ? "Loading…" : branch.name}</p>
+                <p className="text-xs text-ink-500">Branch</p>
+                <p className="text-sm font-semibold text-ink-900">{branch.name === "-" ? "Loading..." : branch.name}</p>
               </div>
             </div>
             {heldCount > 0 && (
-              <div className="flex items-center gap-3 rounded-2xl bg-amber-400/15 p-3.5 text-amber-50 ring-1 ring-amber-200/20">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-white/15"><LuShoppingBag className="size-5" /></span>
+              <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-amber-900">
+                <span className="flex size-9 items-center justify-center rounded-lg bg-white text-amber-600 ring-1 ring-amber-200"><LuShoppingBag className="size-4" /></span>
                 <div>
-                  <p className="text-xs text-amber-50">Waiting carts</p>
-                  <p className="font-semibold">{heldCount} held cart{heldCount > 1 ? "s" : ""}</p>
+                  <p className="text-xs text-amber-700">Waiting carts</p>
+                  <p className="text-sm font-semibold">{heldCount} held cart{heldCount > 1 ? "s" : ""}</p>
                 </div>
               </div>
             )}
@@ -166,11 +165,7 @@ export function LockScreen() {
         </div>
 
         <div>
-          <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 backdrop-blur-sm">
-            <p className="flex items-center gap-2 text-sm font-semibold"><LuShieldCheck className="size-4 text-emerald-200" /> Secure till access</p>
-            <p className="mt-1 text-xs leading-relaxed text-brand-100">Every sale is tied to the person who unlocks this till. No shared accounts, no guesswork.</p>
-          </div>
-          <Link to="/login" className="mt-5 inline-flex items-center gap-2 text-sm text-brand-100 transition hover:text-white">
+          <Link to="/login" className="inline-flex items-center gap-2 text-sm font-medium text-ink-600 transition-colors hover:text-brand-600">
             <LuLogIn className="size-4" /> Back-office sign-in <LuArrowRight className="size-3.5" />
           </Link>
         </div>
@@ -181,10 +176,10 @@ export function LockScreen() {
         <div className="my-auto w-full max-w-3xl auth-panel-in" key={selected ? `${selected.id}-${mode}` : "roster"}>
           {!selected ? (
             <>
-              <div className="mb-6">
-                <div className="mb-5 lg:hidden"><AuthBrandHeader compact /></div>
-                <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Who's selling?</h1>
-                <p className="mt-2 max-w-lg text-sm text-brand-100">Tap your name and enter your 4-digit PIN. First time on a till? We'll help you set one up.</p>
+              <div className="mb-5">
+                <div className="mb-4 lg:hidden"><AuthBrandHeader compact /></div>
+                <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">Select cashier</h1>
+                <p className="mt-1 text-sm text-ink-500">Tap your name and enter your 4-digit PIN to unlock the till.</p>
               </div>
 
               <AuthCard>
@@ -220,7 +215,7 @@ export function LockScreen() {
                             "group relative flex min-h-44 flex-col items-start gap-3 overflow-hidden rounded-2xl border border-ink-200/80 bg-white p-4 text-left shadow-card transition-all duration-200",
                             off
                               ? "cursor-not-allowed opacity-65"
-                              : "hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_18px_34px_-18px_rgba(79,70,229,0.55)] focus-visible:ring-2 focus-visible:ring-brand-500 active:scale-[.99]",
+                              : "hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-[0_12px_24px_-14px_rgba(244,123,22,0.45)] focus-visible:ring-2 focus-visible:ring-brand-500 active:scale-[.99]",
                           )}
                         >
                           <span className="absolute right-3 top-3 flex size-7 items-center justify-center rounded-full bg-brand-50 text-brand-600 opacity-0 transition group-hover:opacity-100">
@@ -253,7 +248,7 @@ export function LockScreen() {
                   </div>
                 )}
               </AuthCard>
-              <p className="mt-5 text-center text-xs text-brand-100/80">Locked out? A manager can reset your PIN from Employees in back office.</p>
+              <p className="mt-4 text-center text-xs text-ink-500">Locked out? A manager can reset your PIN from Employees in back office.</p>
             </>
           ) : (
             <AuthCard className="mx-auto max-w-md text-center">

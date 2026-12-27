@@ -76,16 +76,16 @@ export function PinPad({
               <span
                 key={i}
                 className={cn(
-                  "relative flex size-10 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-inset ring-ink-200 transition-all duration-200 sm:size-11",
-                  filled && "bg-brand-50/60 ring-brand-300 shadow-[0_0_0_3px_rgba(79,70,229,0.08)]",
-                  error && "bg-rose-50 ring-rose-300 shadow-[0_0_0_3px_rgba(251,113,133,0.1)]",
+                  "relative flex size-10 items-center justify-center rounded-xl bg-white shadow-xs ring-1 ring-inset ring-ink-200 transition-all duration-200 sm:size-11",
+                  filled && "bg-brand-50/70 ring-brand-500 shadow-[0_0_0_3px_rgba(244,123,22,0.12)]",
+                  error && "bg-red-50 ring-red-400 shadow-[0_0_0_3px_rgba(220,38,38,0.1)]",
                 )}
               >
                 <span
                   className={cn(
                     "rounded-full transition-all duration-200",
                     filled ? "pin-dot-filled size-2.5 bg-brand-600" : "size-1.5 bg-ink-300",
-                    error && "bg-rose-500",
+                    error && "bg-red-600",
                   )}
                 />
               </span>

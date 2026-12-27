@@ -4,7 +4,7 @@ import {
 } from "react-icons/lu";
 import { useSession } from "@/app/session";
 import { rangeFor, useDashboard, useEmployeeReport, useExpenses, usePnl, useProducts, usePurchaseOrders, useSales, useSuppliers } from "@/services/api";
-import { Avatar, BarChart, Button, Card, CardHeader, DataTable, EmptyState, PageHeader, Segmented, Select, ShareBars, Skeleton, StatCard } from "@/components/ui";
+import { AreaChart, Avatar, Button, Card, CardHeader, DataTable, EmptyState, PageHeader, Segmented, Select, ShareBars, Skeleton, StatCard } from "@/components/ui";
 import { cn, formatDate, formatMoney, methodLabel } from "@/lib/format";
 import { exportCsv as downloadCsv, exportPrintable, type ExportReport } from "@/lib/export";
 
@@ -71,9 +71,9 @@ export function ReportsPage() {
         <nav className="space-y-5" aria-label="Reports">
           {["Sales", "Team", "Stock", "Money"].map((g) => (
             <div key={g}>
-              <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-ink-500">{g}</p>
+              <p className="mb-1.5 px-3 text-xs font-medium text-ink-400">{g}</p>
               {reports.filter((x) => x.group === g).map((x) => (
-                <button key={x.key} onClick={() => setSel(x.key)} className={cn("flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm [&>svg]:size-4", sel === x.key ? "bg-white font-medium text-brand-700 shadow-card ring-1 ring-ink-200" : "text-ink-600 hover:bg-white/60")}>
+                <button key={x.key} onClick={() => setSel(x.key)} className={cn("flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] transition-colors [&>svg]:size-4", sel === x.key ? "bg-purple-50 font-semibold text-purple-600" : "text-ink-600 hover:bg-white")}>
                   {x.icon}{x.label}
                 </button>
               ))}
@@ -171,7 +171,7 @@ export function ReportsPage() {
                 <StatCard label="Transactions" value={dash.data.salesCount} />
                 <StatCard label="Average sale" value={formatMoney(dash.data.salesCount ? dash.data.revenue / dash.data.salesCount : 0)} />
               </div>
-              <Card><CardHeader title="Daily" />{dash.data.trend.length ? <BarChart data={dash.data.trend} /> : <EmptyState title="No sales in this period" />}</Card>
+              <Card><CardHeader title="Daily revenue" />{dash.data.trend.length ? <AreaChart data={dash.data.trend} tone="purple" /> : <EmptyState title="No sales in this period" />}</Card>
             </>
           )}
         </div>

@@ -3,7 +3,7 @@ import { LuSearch } from "react-icons/lu";
 import { cn } from "@/lib/format";
 
 const control =
-  "block w-full rounded-xl border-0 bg-white text-sm text-ink-900 shadow-sm ring-1 ring-inset ring-ink-200 transition-shadow placeholder:text-ink-400 hover:ring-ink-300 focus:ring-2 focus:ring-inset focus:ring-brand-500 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-500";
+  "block w-full rounded-lg border border-ink-300 bg-white text-sm text-ink-900 transition-colors placeholder:text-ink-400 hover:border-ink-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-500";
 
 export function Field({
   label, hint, error, required, children, className, htmlFor,
@@ -11,12 +11,12 @@ export function Field({
   return (
     <div className={cn("space-y-1.5", className)}>
       {label && (
-        <label htmlFor={htmlFor} className="block text-sm font-semibold text-ink-800">
-          {label} {required && <span className="text-rose-600">*</span>}
+        <label htmlFor={htmlFor} className="block text-[13px] font-medium text-ink-900">
+          {label} {required && <span className="text-red-600">*</span>}
         </label>
       )}
       {children}
-      {error ? <p className="text-xs font-medium text-rose-600" role="alert">{error}</p> : hint ? <p className="text-xs leading-relaxed text-ink-500">{hint}</p> : null}
+      {error ? <p className="text-xs font-medium text-red-600" role="alert">{error}</p> : hint ? <p className="text-xs leading-relaxed text-ink-500">{hint}</p> : null}
     </div>
   );
 }
@@ -35,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ l
           id={fid}
           required={required}
           aria-invalid={!!error || undefined}
-          className={cn(control, "h-10 px-3", prefix ? "pl-12" : "", error && "ring-rose-400 focus:ring-rose-500")}
+          className={cn(control, "h-10 px-3", prefix ? "pl-12" : "", error && "border-red-500 focus:border-red-500 focus:ring-red-500/15")}
           {...rest}
         />
       </div>
@@ -114,7 +114,7 @@ export function Checkbox({ label, className, ...rest }: InputHTMLAttributes<HTML
 
 export function Segmented<T extends string>({ value, onChange, options, size = "md" }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; size?: "md" | "lg" }) {
   return (
-    <div className="inline-flex rounded-xl bg-ink-100/80 p-1 ring-1 ring-ink-200" role="radiogroup">
+    <div className="inline-flex rounded-lg border border-ink-200 bg-ink-50 p-1" role="radiogroup">
       {options.map((o) => (
         <button
           key={o.value}
@@ -123,9 +123,9 @@ export function Segmented<T extends string>({ value, onChange, options, size = "
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded-lg font-medium transition-all",
-            size === "lg" ? "px-4 py-2 text-sm" : "px-3 py-1.5 text-sm",
-            value === o.value ? "bg-white text-ink-900 shadow-sm ring-1 ring-ink-200" : "text-ink-600 hover:bg-white/60 hover:text-ink-900",
+            "rounded-md font-medium transition-all",
+            size === "lg" ? "px-3.5 py-1.5 text-sm" : "px-3 py-1 text-[13px]",
+            value === o.value ? "bg-white text-ink-900 shadow-xs ring-1 ring-ink-200/80" : "text-ink-500 hover:text-ink-900",
           )}
         >
           {o.label}

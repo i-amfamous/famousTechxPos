@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { LuArrowRight, LuCheck, LuMonitorSmartphone, LuShieldCheck } from "react-icons/lu";
 import { Logo } from "@/components/layout/AppLayout";
-import { Spinner } from "@/components/ui";
 import { cn } from "@/lib/format";
 
 /**
@@ -11,10 +10,7 @@ import { cn } from "@/lib/format";
  */
 export function AuthBackdrop({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("auth-scene relative isolate flex min-h-screen flex-col text-white min-h-dvh", className)}>
-      <div className="auth-grid" aria-hidden="true" />
-      <div className="auth-orb auth-orb-one" aria-hidden="true" />
-      <div className="auth-orb auth-orb-two" aria-hidden="true" />
+    <div className={cn("auth-scene relative isolate flex min-h-screen flex-col bg-ink-50 text-ink-900 min-h-dvh", className)}>
       <div className="relative z-10 flex flex-1">{children}</div>
     </div>
   );
@@ -23,19 +19,19 @@ export function AuthBackdrop({ children, className }: { children: ReactNode; cla
 export function AuthBrandHeader({ compact }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <Logo className={cn("shrink-0 ring-2 ring-white/30", compact ? "size-10 text-sm" : "size-12 text-base")} />
+      <Logo className={cn("shrink-0", compact ? "size-9 text-sm" : "size-10 text-base")} />
       <div>
-        <p className={cn("font-black tracking-[0.16em]", compact ? "text-sm" : "text-base")}>FAMOUS TECHX</p>
-        <p className="mt-0.5 text-xs text-brand-100">Point of sale, made simple</p>
+        <p className={cn("font-bold tracking-tight text-ink-900", compact ? "text-sm" : "text-base")}>Famous TechX</p>
+        <p className="text-xs text-ink-500">Point of Sale</p>
       </div>
     </div>
   );
 }
 
-/** Soft white surface used on top of the brand backdrop. */
+/** Crisp white surface used on top of the neutral auth backdrop. */
 export function AuthCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("auth-card relative w-full min-w-0 overflow-hidden rounded-[24px] border border-white/80 bg-white/95 p-5 shadow-[0_28px_80px_-32px_rgba(20,20,43,0.55)] ring-1 ring-ink-200/60 sm:rounded-[28px] sm:p-7 lg:p-9", className)}>
+    <div className={cn("auth-card relative w-full min-w-0 overflow-hidden rounded-2xl border border-ink-200 bg-white p-6 shadow-card sm:p-8", className)}>
       {children}
     </div>
   );
@@ -53,7 +49,7 @@ export function AuthStepper({ steps, active, className }: { steps: string[]; act
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-all duration-300",
                 done && "bg-emerald-600 text-white",
-                i === active && "bg-brand-600 text-white shadow-[0_0_0_4px_rgba(79,70,229,0.14)]",
+                i === active && "bg-brand-600 text-white shadow-[0_0_0_4px_rgba(244,123,22,0.16)]",
                 i > active && "bg-ink-100 text-ink-400",
               )}
               aria-current={i === active ? "step" : undefined}
@@ -74,7 +70,7 @@ export function AuthStepper({ steps, active, className }: { steps: string[]; act
  * `overlay` keeps the current screen visible behind a soft blur for in-flow transitions.
  */
 export function AuthLoader({
-  label = "Securing your session…",
+  label = "Preparing workspace...",
   note = "Famous TechX POS",
   overlay = false,
 }: {
@@ -83,25 +79,20 @@ export function AuthLoader({
   overlay?: boolean;
 }) {
   const content = (
-    <div className="flex flex-col items-center text-center" role="status" aria-live="polite">
-      <div className="relative mb-6">
-        <span className="absolute -inset-8 rounded-full bg-brand-300/25 blur-2xl" aria-hidden="true" />
-        <span className="absolute -inset-2 animate-ping rounded-full border border-white/20" aria-hidden="true" />
-        <Logo className="relative size-[72px] rounded-[22px] text-2xl ring-1 ring-white/30 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)]" />
-        <span className="absolute -bottom-2 -right-2 flex size-8 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur">
-          <Spinner className="size-4 text-white" />
-        </span>
+    <div className="flex flex-col items-center rounded-2xl border border-ink-200 bg-white px-10 py-9 text-center shadow-card" role="status" aria-live="polite">
+      <div className="relative mb-5">
+        <Logo className="size-14 rounded-xl text-xl" />
       </div>
-      <p className="text-lg font-semibold tracking-tight">{label}</p>
-      <p className="mt-1 text-sm text-brand-100">{note}</p>
-      <div className="mt-5 h-1 w-44 overflow-hidden rounded-full bg-white/20">
-        <span className="auth-progress block h-full w-1/3 rounded-full bg-white/90" />
+      <p className="text-base font-semibold tracking-tight text-ink-900">{label}</p>
+      <p className="mt-1 text-[13px] text-ink-500">{note}</p>
+      <div className="mt-5 h-1 w-40 overflow-hidden rounded-full bg-ink-100">
+        <span className="auth-progress block h-full w-1/3 rounded-full bg-brand-600" />
       </div>
     </div>
   );
 
   if (overlay) {
-    return <div className="absolute inset-0 z-50 flex items-center justify-center bg-brand-900/80 p-6 backdrop-blur-md">{content}</div>;
+    return <div className="absolute inset-0 z-50 flex items-center justify-center bg-ink-50/85 p-6 backdrop-blur-sm">{content}</div>;
   }
   return (
     <AuthBackdrop>
@@ -115,7 +106,7 @@ export function TillShortcut() {
   return (
     <Link
       to="/pos/lock"
-      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-brand-100 ring-1 ring-white/15 transition hover:bg-white/20 hover:text-white"
+      className="inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-600"
     >
       <LuMonitorSmartphone className="size-3.5" /> Till mode <LuArrowRight className="size-3.5" />
     </Link>
@@ -126,8 +117,8 @@ export function SecurityBadge({ dark = false }: { dark?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ring-1",
-        dark ? "bg-emerald-400/15 text-emerald-100 ring-emerald-200/20" : "bg-emerald-50 text-emerald-700 ring-emerald-200",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium",
+        dark ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-emerald-200 bg-emerald-50 text-emerald-700",
       )}
     >
       <LuShieldCheck className="size-3.5" /> Secure access

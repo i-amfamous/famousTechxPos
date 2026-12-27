@@ -42,7 +42,7 @@ export function RolesPage() {
           <table className="min-w-full text-sm">
             <thead>
               <tr className="border-b border-ink-200 bg-ink-50">
-                <th className="sticky left-0 bg-ink-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-ink-500">Permission</th>
+                <th className="sticky left-0 bg-ink-50 px-4 py-3 text-left text-xs font-semibold text-ink-500">Permission</th>
                 {roles.map((r) => <th key={r.id} className="whitespace-nowrap px-3 py-3 text-center text-xs font-semibold text-ink-700">{r.name}</th>)}
               </tr>
             </thead>
@@ -71,7 +71,7 @@ export function RolesPage() {
               {roles.map((r) => (
                 <li key={r.id}>
                   <button onClick={() => setSelId(r.id)} className={cn("flex w-full items-center gap-3 px-4 py-3 text-left", selId === r.id ? "bg-brand-50" : "hover:bg-ink-50")}>
-                    <span className={cn("flex size-9 items-center justify-center rounded-lg", selId === r.id ? "bg-gradient-to-br from-brand-500 to-violet-600 text-white" : "bg-ink-100 text-ink-500")}>{r.key === "owner" ? <LuLock className="size-4" /> : <LuShieldCheck className="size-4" />}</span>
+                    <span className={cn("flex size-9 items-center justify-center rounded-lg", selId === r.id ? "bg-brand-600 text-white" : "bg-ink-100 text-ink-500")}>{r.key === "owner" ? <LuLock className="size-4" /> : <LuShieldCheck className="size-4" />}</span>
                     <span className="flex-1">
                       <span className="block text-sm font-medium text-ink-900">{r.name}</span>
                       <span className="block text-xs text-ink-500">{r.memberCount} member{r.memberCount === 1 ? "" : "s"} · {r.isSystem ? "Default" : "Custom"}</span>
@@ -166,7 +166,7 @@ export function RolesPage() {
 function FragmentRows({ title, span, children }: { title: string; span: number; children: ReactNode }) {
   return (
     <>
-      <tr className="bg-ink-50/60"><td colSpan={span} className="sticky left-0 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-ink-500">{title}</td></tr>
+      <tr className="bg-ink-50/60"><td colSpan={span} className="sticky left-0 px-4 py-2 text-xs font-semibold text-ink-500">{title}</td></tr>
       {children}
     </>
   );

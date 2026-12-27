@@ -274,7 +274,7 @@ function PermissionsTab({ e }: { e: Employee }) {
         <div className="divide-y divide-ink-100">
           {modules.map((m) => (
             <div key={m} className="px-5 py-4">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">{m}</p>
+              <p className="mb-2 text-xs font-semibold text-ink-500">{m}</p>
               <ul className="space-y-1">
                 {perms.filter((p) => p.module === m).map((p) => {
                   const s = state(p);

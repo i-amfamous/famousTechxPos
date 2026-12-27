@@ -72,7 +72,7 @@ export function ActivityPage() {
             <div className="divide-y divide-ink-100">
               {grouped.map(([day, events]) => (
                 <section key={day} className="px-3 py-3">
-                  <h3 className="sticky top-16 z-10 bg-white px-2 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-500">{day}</h3>
+                  <h3 className="sticky top-15 z-10 bg-white px-2 py-1.5 text-xs font-semibold text-ink-500">{day}</h3>
                   <ActivityList events={events} showActor={(id) => employees.find((e) => e.id === id)} />
                 </section>
               ))}

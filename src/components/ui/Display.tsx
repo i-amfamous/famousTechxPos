@@ -5,14 +5,14 @@ import { Button } from "./Button";
 
 /* ───── Card ───── */
 export function Card({ className, children, padded = true }: { className?: string; children: ReactNode; padded?: boolean }) {
-  return <div className={cn("rounded-2xl bg-white shadow-card ring-1 ring-ink-200/80", padded && "p-5 sm:p-6", className)}>{children}</div>;
+  return <div className={cn("rounded-xl border border-ink-200 bg-white shadow-card", padded && "p-5", className)}>{children}</div>;
 }
 export function CardHeader({ title, description, action }: { title: ReactNode; description?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-5 flex items-start justify-between gap-4">
+    <div className="mb-4 flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <h3 className="text-base font-semibold tracking-tight text-ink-900">{title}</h3>
-        {description && <p className="mt-1 text-sm leading-relaxed text-ink-600">{description}</p>}
+        <h3 className="text-[15px] font-semibold tracking-tight text-ink-900">{title}</h3>
+        {description && <p className="mt-0.5 text-[13px] leading-relaxed text-ink-500">{description}</p>}
       </div>
       {action}
     </div>
@@ -22,17 +22,17 @@ export function CardHeader({ title, description, action }: { title: ReactNode; d
 /* ───── Badge ───── */
 export type Tone = "neutral" | "brand" | "success" | "warning" | "danger" | "info" | "violet";
 const tones: Record<Tone, string> = {
-  neutral: "bg-ink-100 text-ink-700 ring-ink-200",
-  brand: "bg-brand-50 text-brand-700 ring-brand-200",
-  success: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  warning: "bg-amber-50 text-amber-800 ring-amber-200",
-  danger: "bg-rose-50 text-rose-700 ring-rose-200",
-  info: "bg-sky-50 text-sky-700 ring-sky-200",
-  violet: "bg-violet-50 text-violet-700 ring-violet-200",
+  neutral: "bg-ink-50 text-ink-700 border-ink-200",
+  brand: "bg-brand-50 text-brand-700 border-brand-200/80",
+  success: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+  warning: "bg-amber-50 text-amber-700 border-amber-200/80",
+  danger: "bg-red-50 text-red-700 border-red-200/80",
+  info: "bg-blue-50 text-blue-700 border-blue-200/80",
+  violet: "bg-brand-50 text-brand-700 border-brand-200/80",
 };
 export function Badge({ tone = "neutral", children, dot, className }: { tone?: Tone; children: ReactNode; dot?: boolean; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset", tones[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium", tones[tone], className)}>
       {dot && <span className="size-1.5 rounded-full bg-current" aria-hidden />}
       {children}
     </span>
@@ -52,12 +52,12 @@ export function Avatar({ name, color = "bg-brand-600", size = "md", className }:
 /* ───── Page header ───── */
 export function PageHeader({ title, description, actions, back }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; back?: ReactNode }) {
   return (
-    <div className="mb-7">
-      {back}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6">
+      {back && <div className="mb-2">{back}</div>}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-[1.75rem]">{title}</h1>
-          {description && <p className="mt-1.5 text-sm leading-relaxed text-ink-600">{description}</p>}
+          <h1 className="text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl">{title}</h1>
+          {description && <p className="mt-1 text-[13px] leading-relaxed text-ink-500 sm:text-sm">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
@@ -70,13 +70,13 @@ export function StatCard({ label, value, change, hint, icon }: { label: string; 
   return (
     <Card>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-medium text-ink-600">{label}</p>
-        {icon && <span className="rounded-xl bg-brand-50 p-2.5 text-brand-700 ring-1 ring-brand-100">{icon}</span>}
+        <p className="text-[13px] font-medium text-ink-500">{label}</p>
+        {icon && <span className="flex size-8 items-center justify-center rounded-lg border border-brand-100 bg-brand-50 text-brand-600">{icon}</span>}
       </div>
-      <p className="num mt-3 text-[1.75rem] font-semibold leading-none tracking-tight text-ink-900">{value}</p>
-      <div className="mt-2 flex items-center gap-2 text-xs">
+      <p className="num mt-2.5 text-2xl font-semibold leading-none tracking-tight text-ink-900">{value}</p>
+      <div className="mt-2.5 flex items-center gap-2 text-xs">
         {change !== undefined && (
-          <span className={cn("inline-flex items-center gap-0.5 font-semibold", change >= 0 ? "text-emerald-600" : "text-rose-600")}>
+          <span className={cn("inline-flex items-center gap-0.5 font-semibold", change >= 0 ? "text-emerald-600" : "text-red-600")}>
             {change >= 0 ? <LuArrowUpRight className="size-3.5" /> : <LuArrowDownRight className="size-3.5" />}
             {Math.abs(change)}%
           </span>
@@ -106,21 +106,21 @@ export function TableSkeleton({ rows = 6, cols = 5 }: { rows?: number; cols?: nu
 }
 export function EmptyState({ icon, title, description, action, className }: { icon?: ReactNode; title: string; description?: string; action?: ReactNode; className?: string }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center px-6 py-14 text-center", className)}>
-      <div className="mb-4 rounded-2xl bg-brand-50 p-4 text-brand-600 ring-1 ring-brand-100">{icon ?? <LuInbox className="size-7" />}</div>
-      <h3 className="text-lg font-semibold tracking-tight text-ink-900">{title}</h3>
-      {description && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-ink-600">{description}</p>}
-      {action && <div className="mt-5">{action}</div>}
+    <div className={cn("flex flex-col items-center justify-center px-6 py-12 text-center", className)}>
+      <div className="mb-3.5 rounded-xl border border-brand-100 bg-brand-50 p-3.5 text-brand-600">{icon ?? <LuInbox className="size-6" />}</div>
+      <h3 className="text-base font-semibold tracking-tight text-ink-900">{title}</h3>
+      {description && <p className="mt-1 max-w-sm text-[13px] leading-relaxed text-ink-500">{description}</p>}
+      {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center px-6 py-14 text-center" role="alert">
-      <div className="mb-4 rounded-2xl bg-rose-50 p-4 text-rose-600 ring-1 ring-rose-100"><LuCircleAlert className="size-7" /></div>
-      <h3 className="text-lg font-semibold tracking-tight text-ink-900">Something went wrong</h3>
-      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-ink-600">{message}</p>
-      {onRetry && <Button variant="secondary" className="mt-5" icon={<LuRefreshCw className="size-4" />} onClick={onRetry}>Try again</Button>}
+    <div className="flex flex-col items-center justify-center px-6 py-12 text-center" role="alert">
+      <div className="mb-3.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-red-600"><LuCircleAlert className="size-6" /></div>
+      <h3 className="text-base font-semibold tracking-tight text-ink-900">Something went wrong</h3>
+      <p className="mt-1 max-w-sm text-[13px] leading-relaxed text-ink-500">{message}</p>
+      {onRetry && <Button variant="secondary" className="mt-4" icon={<LuRefreshCw className="size-4" />} onClick={onRetry}>Try again</Button>}
     </div>
   );
 }

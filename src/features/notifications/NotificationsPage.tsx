@@ -10,7 +10,7 @@ const icons: Record<AppNotification["type"], [ReactNode, string]> = {
   refund: [<LuUndo2 key="b" />, "bg-rose-100 text-rose-700"],
   purchase: [<LuClipboardList key="c" />, "bg-brand-100 text-brand-700"],
   account: [<LuUser key="d" />, "bg-sky-100 text-sky-700"],
-  shift: [<LuClock key="e" />, "bg-violet-100 text-violet-700"],
+  shift: [<LuClock key="e" />, "bg-blue-50 text-blue-600"],
   security: [<LuShieldAlert key="f" />, "bg-rose-100 text-rose-700"],
 };
 

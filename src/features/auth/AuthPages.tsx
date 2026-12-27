@@ -10,21 +10,32 @@ import { AuthBackdrop, AuthBrandHeader, AuthCard, AuthLoader, AuthStepper, Secur
 function AuthShell({ children, wide, card = true }: { children: ReactNode; wide?: boolean; card?: boolean }) {
   return (
     <AuthBackdrop>
-      <div className="relative hidden w-[42%] shrink-0 flex-col justify-between border-r border-white/10 px-11 py-11 lg:flex xl:px-14 xl:py-12">
+      <div className="relative hidden w-[40%] shrink-0 flex-col justify-between border-r border-ink-200 bg-white px-11 py-10 lg:flex xl:px-14">
         <AuthBrandHeader />
-        <div className="auth-panel-in my-8">
-          <SecurityBadge dark />
-          <h2 className="mt-6 text-4xl font-semibold leading-[1.12] tracking-tight xl:text-5xl">
-            Sell faster.<br />Know every cedi.<br /><span className="text-brand-200">Trust your team.</span>
-          </h2>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-brand-100">Sales, stock, staff and shifts for every branch - in one place.</p>
-          <div className="mt-8 flex items-center gap-3 rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/10 backdrop-blur-sm">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-white/15"><LuShieldCheck className="size-5" /></span>
-            <p className="text-xs leading-relaxed text-brand-100"><span className="font-semibold text-white">Built for busy counters.</span><br />Fast checkout, clear shift handovers and a full audit trail.</p>
+        <div className="my-8 space-y-6">
+          <SecurityBadge />
+          <div>
+            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-ink-900 xl:text-4xl">
+              Retail operations, <span className="text-brand-600">organized.</span>
+            </h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-500">
+              Manage branch sales, stock levels, staff shifts, and daily reports from one workspace.
+            </p>
+          </div>
+          <div className="rounded-xl border border-ink-200 bg-ink-50 p-4">
+            <div className="flex items-start gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                <LuShieldCheck className="size-4" />
+              </span>
+              <div className="text-xs leading-relaxed text-ink-600">
+                <p className="font-semibold text-ink-900">Role-based access</p>
+                <p className="mt-0.5">Every sale, refund, and shift handover is recorded against the active staff member.</p>
+              </div>
+            </div>
           </div>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-brand-200">© {new Date().getFullYear()} Famous TechX</p>
+          <p className="text-xs text-ink-400">© {new Date().getFullYear()} Famous TechX</p>
           <TillShortcut />
         </div>
       </div>
@@ -78,8 +89,8 @@ export function LoginPage() {
   return (
     <AuthShell>
       <div className="text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink-900">Welcome back</h1>
-        <p className="mt-1.5 text-sm text-ink-500">Sign in to manage sales, stock, staff and shifts.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900">Sign in</h1>
+        <p className="mt-1 text-sm text-ink-500">Enter your credentials to open the back office.</p>
       </div>
       <form className="mx-auto mt-7 w-full max-w-sm space-y-4 text-left" onSubmit={submit}>
         {error && <Callout tone="danger" icon={<LuCircleAlert className="size-4" />}>{error}</Callout>}
@@ -91,12 +102,12 @@ export function LoginPage() {
         </div>
         <Button type="submit" size="lg" block loading={busy} iconRight={!busy ? <LuArrowRight className="size-4" /> : undefined}>Sign in</Button>
       </form>
-      <div className="mx-auto mt-7 flex max-w-sm gap-3 rounded-2xl bg-gradient-to-br from-brand-50 to-violet-50 p-4 text-left ring-1 ring-brand-100">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 shadow-sm"><LuMonitorSmartphone className="size-4" /></span>
+      <div className="mx-auto mt-7 flex max-w-sm gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-left">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-600 shadow-xs"><LuMonitorSmartphone className="size-4" /></span>
         <div className="text-sm">
-          <p className="font-semibold text-ink-800">Working on a till?</p>
+          <p className="font-semibold text-ink-900">Working on a till?</p>
           <p className="mt-0.5 text-ink-600">Cashiers use their own PIN on a registered till.</p>
-          <Link to="/pos/lock" className="mt-1.5 inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">Go to POS lock screen <LuArrowRight className="size-3.5" /></Link>
+          <Link to="/pos/lock" className="mt-1.5 inline-flex items-center gap-1 font-semibold text-brand-600 hover:text-brand-700 hover:underline">Go to POS lock screen <LuArrowRight className="size-3.5" /></Link>
         </div>
       </div>
       <p className="mx-auto mt-6 max-w-sm text-center text-sm text-ink-500">New business? <Link to="/onboarding" className="font-medium text-brand-700 hover:underline">Set up Famous TechX</Link></p>
@@ -126,11 +137,11 @@ export function ForgotPasswordPage() {
         </div>
       ) : (
         <div className="text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-lg shadow-brand-500/25 ring-1 ring-white/40">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
             <LuKeyRound className="size-6" />
           </div>
-          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-ink-900">Forgot your password?</h1>
-          <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-500">No problem. Enter the email you use for Famous TechX POS and we'll send you a secure link to choose a new one.</p>
+          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-ink-900">Forgot your password?</h1>
+          <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-ink-500">Enter your account email and we will send you a password reset link.</p>
           <form className="mx-auto mt-7 w-full max-w-sm space-y-4 text-left" onSubmit={async (e) => { e.preventDefault(); setBusy(true); try { await actions.requestPasswordReset(email); setSent(true); } catch { setSent(true); } finally { setBusy(false); } }}>
             <Input label="Email address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbusiness.com" required autoFocus />
             <Button type="submit" size="lg" block loading={busy} iconRight={!busy ? <LuArrowRight className="size-4" /> : undefined}>Send reset link</Button>
@@ -198,14 +209,14 @@ export function AcceptInvitePage() {
   return (
     <AuthShell>
       <div className="text-center">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-lg shadow-brand-500/25 ring-1 ring-white/40 sm:size-14">
+        <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm sm:size-14">
           <LuLockKeyhole className="size-6" />
         </div>
         <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink-900 sm:mt-5 sm:text-3xl">{heading}</h1>
         <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-ink-500 sm:mt-2">{intro}</p>
       </div>
 
-      <div className="mx-auto mt-4 w-full max-w-sm rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 to-violet-50 p-3 text-left sm:mt-6 sm:p-4">
+      <div className="mx-auto mt-4 w-full max-w-sm rounded-xl border border-brand-200 bg-brand-50 p-3 text-left sm:mt-6 sm:p-4">
         <p className="flex items-center gap-2 text-xs font-semibold text-brand-800"><LuShieldCheck className="size-4" /> Secure, one-time setup</p>
         <p className="mt-1 text-xs leading-relaxed text-ink-600 sm:mt-1.5">This link came from Famous TechX POS and only you can use it. Your password is stored as a one-way hash, never in plain text.</p>
       </div>

@@ -62,7 +62,7 @@ export function EmployeesPage() {
         </div>
       ),
     },
-    { key: "role", header: "Role", cell: (e) => <span className="text-ink-800">{roleName(e.roleId)}{e.overrides.length > 0 && <span className="ml-1.5 text-xs text-violet-600">+{e.overrides.length} custom</span>}</span> },
+    { key: "role", header: "Role", cell: (e) => <span className="text-ink-800">{roleName(e.roleId)}{e.overrides.length > 0 && <span className="ml-1.5 text-xs font-medium text-brand-600">+{e.overrides.length} custom</span>}</span> },
     { key: "branches", header: "Branches", hideBelow: "lg", cell: (e) => <span className="text-ink-600">{e.branchIds.map((b) => branches.find((x) => x.id === b)?.name.split(" – ")[0]).join(", ")}</span> },
     { key: "status", header: "Status", cell: (e) => <StatusBadge status={e.status} /> },
     { key: "pin", header: "POS PIN", hideBelow: "md", cell: (e) => <PinBadge e={e} /> },

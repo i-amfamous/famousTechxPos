@@ -4,17 +4,18 @@ import { LuBanknote, LuMonitorSmartphone, LuPackagePlus, LuReceipt, LuTrendingUp
 import { useSession } from "@/app/session";
 import { useDashboard, useEmployees, useSales } from "@/services/api";
 import {
-  Avatar, Badge, BarChart, Card, CardHeader, DataState, DataTable, EmptyState, ErrorState, PageHeader, Segmented, ShareBars, Skeleton, StatCard,
+  AreaChart, Avatar, Badge, BarChart, Card, CardHeader, DataState, DataTable, EmptyState, ErrorState, PageHeader, Segmented, ShareBars, Skeleton, StatCard,
 } from "@/components/ui";
 import { formatMoney, formatTime, methodLabel, timeAgo } from "@/lib/format";
 import { SaleStatusBadge } from "@/features/sales/SalesPages";
 
 const pct = (cur: number, prev: number) => (prev > 0 ? Math.round(((cur - prev) / prev) * 100) : undefined);
-const methodColor: Record<string, string> = { momo: "bg-violet-500", cash: "bg-emerald-500", card: "bg-brand-500", bank: "bg-sky-500" };
+const methodColor: Record<string, string> = { momo: "bg-amber-500", cash: "bg-emerald-600", card: "bg-blue-600", bank: "bg-purple-600" };
 
 export function DashboardPage() {
   const { user, branch, can } = useSession();
   const [range, setRange] = useState<"today" | "7d" | "30d">("today");
+  const [chartType, setChartType] = useState<"area" | "bar">("area");
   const q = useDashboard(range);
   const trend30 = useDashboard("30d");
   const salesQ = useSales();
@@ -42,7 +43,7 @@ export function DashboardPage() {
           <EmptyState icon={<LuReceipt className="size-7" />} title="No sales yet" description="Your numbers appear here as soon as you sell. Nothing on this page is estimated." />
           <div className="mx-auto grid max-w-2xl gap-3 pb-6 sm:grid-cols-3">
             {[["Add products", "/products", <LuPackagePlus key="a" className="size-5" />], ["Add employees", "/employees", <LuUserPlus key="b" className="size-5" />], ["Register a till", "/settings?tab=terminals", <LuMonitorSmartphone key="c" className="size-5" />]].map(([l, to, icon]) => (
-              <Link key={to as string} to={to as string} className="flex items-center gap-3 rounded-xl p-4 text-sm font-medium ring-1 ring-ink-200 hover:bg-brand-50 hover:ring-brand-300"><span className="text-brand-600">{icon}</span>{l}</Link>
+              <Link key={to as string} to={to as string} className="flex items-center gap-3 rounded-xl border border-ink-200 bg-white p-4 text-sm font-medium text-ink-900 transition-colors hover:border-brand-300 hover:bg-brand-50/50"><span className="text-brand-600">{icon}</span>{l}</Link>
             ))}
           </div>
         </Card>
@@ -50,7 +51,7 @@ export function DashboardPage() {
         <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Revenue" value={formatMoney(d.revenue)} change={pct(d.revenue, d.prevRevenue)} hint={`vs ${label}`} icon={<LuBanknote className="size-4" />} />
           <StatCard label="Sales" value={d.salesCount} change={pct(d.salesCount, d.prevSalesCount)} hint={d.salesCount ? `avg. ${formatMoney(d.revenue / d.salesCount)}` : undefined} icon={<LuReceipt className="size-4" />} />
-          <StatCard label="Gross profit (est.)" value={formatMoney(d.grossProfit)} hint="Revenue − cost of goods" icon={<LuTrendingUp className="size-4" />} />
+          <StatCard label="Gross profit (est.)" value={formatMoney(d.grossProfit)} hint="Revenue - cost of goods" icon={<LuTrendingUp className="size-4" />} />
           <StatCard label="Expenses" value={formatMoney(d.expenses)} hint={`${d.expenseCount} recorded`} icon={<LuWallet className="size-4" />} />
         </div>
       )}
@@ -58,12 +59,22 @@ export function DashboardPage() {
       {!noData && !q.error && (
         <div className="grid gap-6 xl:grid-cols-3">
           <Card className="xl:col-span-2">
-            <CardHeader title="Sales trend" description="Daily revenue, last 14 days" />
-            {trend30.loading ? <Skeleton className="h-56" /> : <BarChart data={trend30.data.trend.slice(-14)} />}
+            <CardHeader
+              title="Sales trend"
+              description="Daily revenue, last 14 days"
+              action={<Segmented value={chartType} onChange={setChartType} options={[{ value: "area", label: "Line" }, { value: "bar", label: "Bar" }]} />}
+            />
+            {trend30.loading ? (
+              <Skeleton className="h-56" />
+            ) : chartType === "area" ? (
+              <AreaChart data={trend30.data.trend.slice(-14)} tone="purple" />
+            ) : (
+              <BarChart data={trend30.data.trend.slice(-14)} />
+            )}
           </Card>
 
           <Card>
-            <CardHeader title="On shift now" description="Who's selling right now" action={can("shift.view_all") && <Link to="/shifts" className="text-sm font-medium text-brand-700 hover:underline">All shifts</Link>} />
+            <CardHeader title="On shift now" description="Who's selling right now" action={can("shift.view_all") && <Link to="/shifts" className="text-[13px] font-medium text-brand-600 hover:text-brand-700 hover:underline">All shifts</Link>} />
             {d.onShift.length ? (
               <ul className="space-y-3">
                 {d.onShift.map((s) => (
@@ -102,7 +113,7 @@ export function DashboardPage() {
           </Card>
 
           <Card>
-            <CardHeader title="Low stock" description={`${d.lowStock.length} item${d.lowStock.length === 1 ? "" : "s"} at or below reorder level`} action={<Link to="/inventory" className="text-sm font-medium text-brand-700 hover:underline">Inventory</Link>} />
+            <CardHeader title="Low stock" description={`${d.lowStock.length} item${d.lowStock.length === 1 ? "" : "s"} at or below reorder level`} action={<Link to="/inventory" className="text-[13px] font-medium text-brand-600 hover:text-brand-700 hover:underline">Inventory</Link>} />
             {d.lowStock.length ? (
               <ul className="space-y-2.5">
                 {d.lowStock.slice(0, 6).map((p) => (
@@ -117,7 +128,7 @@ export function DashboardPage() {
           </Card>
 
           <Card padded={false} className="xl:col-span-3">
-            <div className="flex items-center justify-between px-5 pt-5"><h3 className="font-semibold text-ink-900">Recent sales</h3><Link to="/sales" className="text-sm font-medium text-brand-700 hover:underline">View all</Link></div>
+            <div className="flex items-center justify-between px-5 pt-5"><h3 className="text-[15px] font-semibold text-ink-900">Recent sales</h3><Link to="/sales" className="text-[13px] font-medium text-brand-600 hover:text-brand-700 hover:underline">View all</Link></div>
             <div className="mt-3">
               <DataState query={salesQ} empty={<EmptyState title="No sales yet" />}>
                 {(sales) => (

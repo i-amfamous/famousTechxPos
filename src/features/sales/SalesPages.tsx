@@ -189,7 +189,7 @@ export function SaleDetailPage() {
             <CardHeader title="History" />
             <ol className="space-y-3 text-sm">
               <li className="flex gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500" /><span><span className="font-medium">{cashier?.fullName ?? "Cashier"}</span> completed the sale · {formatDateTime(sale.createdAt)}</span></li>
-              {sale.discountTotal > 0 && <li className="flex gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-violet-500" /><span>Discount of {formatMoney(sale.discountTotal)} given (see Activity log for approvals)</span></li>}
+              {sale.discountTotal > 0 && <li className="flex gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600" /><span>Discount of {formatMoney(sale.discountTotal)} given (see Activity log for approvals)</span></li>}
               {refunds.map((r) => (
                 <li key={r.id} className="flex gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-rose-500" /><span><span className="font-medium">{r.actorName}</span> refunded {formatMoney(r.amount)} by {methodLabel[r.method]} - “{r.reason}”. {r.restocked ? "Returned to stock." : "Not restocked."} {r.status === "pending" && <Badge tone="warning">Provider refund pending</Badge>} · {formatDateTime(r.createdAt)}</span></li>
               ))}

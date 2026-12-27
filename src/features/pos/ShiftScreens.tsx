@@ -248,7 +248,7 @@ export function CloseShiftPage() {
 function DenomGrid({ title, denoms, counts, setCounts, className }: { title: string; denoms: number[]; counts: Record<string, string>; setCounts: (f: (c: Record<string, string>) => Record<string, string>) => void; className?: string }) {
   return (
     <div className={className}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">{title}</p>
+      <p className="mb-2 text-xs font-semibold text-ink-500">{title}</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {denoms.map((d) => {
           const v = counts[d] ?? "";

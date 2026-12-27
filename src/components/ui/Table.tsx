@@ -20,13 +20,13 @@ export function DataTable<T>({
     <div className="overflow-x-auto">
       <table className="min-w-full text-sm">
         <thead>
-          <tr className="border-b border-ink-200 bg-ink-50/80">
+          <tr className="border-b border-ink-200 bg-ink-50">
             {columns.map((c) => (
               <th
                 key={c.key}
                 scope="col"
                 className={cn(
-                  "whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-600 sm:px-5",
+                  "whitespace-nowrap px-4 py-3 text-xs font-semibold text-ink-500 sm:px-5",
                   c.align === "right" ? "text-right" : c.align === "center" ? "text-center" : "text-left",
                   c.hideBelow && hide[c.hideBelow],
                   c.className,
@@ -37,14 +37,14 @@ export function DataTable<T>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-ink-100">
+        <tbody className="divide-y divide-ink-100 bg-white">
           {rows.map((r) => (
             <tr
               key={rowKey(r)}
               onClick={onRowClick ? () => onRowClick(r) : undefined}
               onKeyDown={onRowClick ? (e) => e.key === "Enter" && onRowClick(r) : undefined}
               tabIndex={onRowClick ? 0 : undefined}
-              className={cn("transition-colors", onRowClick && "cursor-pointer hover:bg-brand-50/50 focus:bg-brand-50/70 focus:outline-none")}
+              className={cn("transition-colors", onRowClick && "cursor-pointer hover:bg-ink-50 focus:bg-brand-50/40 focus:outline-none")}
             >
               {columns.map((c) => (
                 <td
@@ -64,7 +64,7 @@ export function DataTable<T>({
           ))}
         </tbody>
       </table>
-      {footer && <div className="flex items-center justify-between gap-3 border-t border-ink-100 bg-ink-50/50 px-4 py-3 text-sm text-ink-600 sm:px-5">{footer}</div>}
+      {footer && <div className="flex items-center justify-between gap-3 border-t border-ink-200 bg-ink-50/60 px-4 py-3 text-[13px] text-ink-500 sm:px-5">{footer}</div>}
     </div>
   );
 }
@@ -96,12 +96,12 @@ export function Tabs<T extends string>({ tabs, value, onChange, className }: { t
           onClick={() => onChange(t.value)}
           className={cn(
             "flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors",
-            value === t.value ? "border-brand-600 text-brand-700" : "border-transparent text-ink-600 hover:border-ink-300 hover:text-ink-900",
+            value === t.value ? "border-brand-600 text-brand-600" : "border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-900",
           )}
         >
           {t.label}
           {t.count !== undefined && (
-            <span className={cn("rounded-full px-1.5 text-xs", value === t.value ? "bg-brand-100 text-brand-700" : "bg-ink-100 text-ink-600")}>{t.count}</span>
+            <span className={cn("rounded-full px-1.5 py-0.5 text-[11px] font-semibold", value === t.value ? "bg-brand-50 text-brand-700" : "bg-ink-100 text-ink-600")}>{t.count}</span>
           )}
         </button>
       ))}
@@ -111,5 +111,5 @@ export function Tabs<T extends string>({ tabs, value, onChange, className }: { t
 
 /* ───── Filter bar ───── */
 export function FilterBar({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-3 rounded-t-2xl border-b border-ink-100 bg-ink-50/40 p-4 sm:flex-row sm:flex-wrap sm:items-center">{children}</div>;
+  return <div className="flex flex-col gap-3 rounded-t-xl border-b border-ink-200 bg-ink-50/50 p-4 sm:flex-row sm:flex-wrap sm:items-center">{children}</div>;
 }

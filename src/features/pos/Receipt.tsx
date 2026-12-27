@@ -12,7 +12,7 @@ export function Receipt({ data, className }: { data: ReceiptData; className?: st
   return (
     <div className={cn("receipt-paper relative mx-auto w-[300px] overflow-hidden bg-white text-ink-900 shadow-pop ring-1 ring-ink-200", className)}>
       {/* ── Branded header ── */}
-      <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-violet-600 px-5 pb-4 pt-5 text-white">
+      <div className="bg-ink-900 px-5 pb-4 pt-5 text-white">
         <div className="flex items-center gap-3">
           <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15 text-base font-black tracking-tight ring-1 ring-white/30">FT</div>
           <div className="min-w-0">
