@@ -3,7 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "main": "electron/main.mjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,57 +10,7 @@
     "typecheck": "tsc -b --noEmit",
     "preview": "vite preview",
     "dev:lan": "vite --host",
-    "dev:https": "HTTPS=1 vite --host",
-    "desktop:build": "node scripts/build-desktop.mjs",
-    "desktop:dev": "node scripts/build-desktop.mjs && electron .",
-    "desktop:mac": "node scripts/build-desktop.mjs && electron-builder --mac",
-    "desktop:win": "node scripts/build-desktop.mjs && electron-builder --win",
-    "desktop:all": "node scripts/build-desktop.mjs && electron-builder --mac --win"
-  },
-  "build": {
-    "appId": "com.famoustechx.pos",
-    "productName": "Famous TechX POS",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "electron/**/*",
-      "package.json"
-    ],
-    "extraResources": [
-      {
-        "from": "server/dist",
-        "to": "server/dist"
-      },
-      {
-        "from": "server/db",
-        "to": "server/db"
-      },
-      {
-        "from": "server/package.json",
-        "to": "server/package.json"
-      },
-      {
-        "from": "server/node_modules",
-        "to": "server/node_modules"
-      }
-    ],
-    "mac": {
-      "category": "public.app-category.business",
-      "target": [
-        "dmg"
-      ]
-    },
-    "win": {
-      "target": [
-        "nsis"
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    }
+    "dev:https": "HTTPS=1 vite --host"
   },
   "dependencies": {
     "@zxing/browser": "^0.1.5",
@@ -81,8 +30,6 @@
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-basic-ssl": "^2.0.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.8.3",
     "vite": "^7.0.0"
